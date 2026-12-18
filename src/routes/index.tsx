@@ -21,7 +21,6 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import heroImage from "../assets/praful-hero.webp";
-import kundliImage from "../assets/kundli.webp";
 
 // 👇 groom photos
 import groom1 from "../assets/groom-1.webp";
@@ -68,10 +67,6 @@ const groomPhotos: ViewerItem[] = [
   { src: groom4, alt: "डॉ. प्रफुल तुळसकर", label: "वराचा फोटो ४" },
 ];
 
-const kundliViewer: ViewerItem[] = [
-  { src: kundliImage, alt: "जन्म कुंडली", label: "कुंडली" },
-];
-
 // 👇 Contacts — name + relation + detail (व्यवसाय) + phone
 const contacts = [
   { name: "श्री. सुभाष बाबुराव तुळसकर", relation: "पिता", detail: "सेवानिवृत्त सरकारी शिक्षक", phone: "9009329148" },
@@ -92,7 +87,7 @@ function ProfilePage() {
   const [viewer, setViewer] = useState<{ items: ViewerItem[]; index: number } | null>(null);
 
   useEffect(() => {
-    const sections = ["home", "about", "career", "family", "kundli", "interests", "gallery", "contact"];
+    const sections = ["home", "about", "career", "family", "interests", "gallery", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -110,7 +105,6 @@ function ProfilePage() {
   }, []);
 
   const openGroom = (i: number) => setViewer({ items: groomPhotos, index: i });
-  const openKundli = () => setViewer({ items: kundliViewer, index: 0 });
   const closeViewer = () => setViewer(null);
 
   const copyLink = async () => {
@@ -326,50 +320,6 @@ function ProfilePage() {
           </div>
         </section>
 
-        {/* KUNDLI */}
-        <section id="kundli" className="section-grid">
-          <div className="md:col-span-5">
-            <p className="section-kicker text-2xl sm:text-3xl md:text-4xl">
-              जन्मपत्रिका आणि कुंडली
-            </p>
-            <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 md:mt-8 md:gap-x-8 md:gap-y-5">
-              {[
-                ["धर्म", "हिंदू"],
-                ["जात", "सुतार (पांचाळ)"],
-                ["गोत्र", "कौशिक"],
-                ["मांगलिक", "मांगलिक (स्वराशीमुळे अंशतः शांत)"],
-                ["लग्न", "तूळ"],
-                ["राशी", "कन्या"],
-                ["नक्षत्र", "हस्त, चरण १"],
-                ["सध्याची दशा", "राहु–शुक्र (२०२५–२०२८)"],
-              ].map(([label, value]) => (
-                <Detail key={label} label={label ?? ""} value={value ?? ""} />
-              ))}
-            </div>
-          </div>
-          <div className="md:col-span-6 md:col-start-7">
-            <button
-              type="button"
-              onClick={openKundli}
-              className="group relative block w-full overflow-hidden border border-gold/30 bg-card p-2 md:p-3"
-              aria-label="कुंडली व्ह्यूअर उघडा"
-            >
-              <img
-                src={kundliImage}
-                alt="पारंपारिक जन्म कुंडली"
-                width={1024}
-                height={1280}
-                loading="lazy"
-                decoding="async"
-                className="mx-auto aspect-[4/5] max-h-[520px] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015] md:max-h-[620px]"
-              />
-              <span className="absolute bottom-5 left-1/2 -translate-x-1/2 bg-primary px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-primary-foreground md:bottom-7 md:text-sm">
-                कुंडली पहा
-              </span>
-            </button>
-          </div>
-        </section>
-
         {/* INTERESTS */}
         <section id="interests" className="border-y border-border bg-secondary/45">
           <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:px-10 md:py-20">
@@ -530,7 +480,6 @@ function Header({ activeSection, menuOpen, setMenuOpen, onShare }: {
     ["about", "ओळख"],
     ["career", "व्यवसाय"],
     ["family", "कुटुंब"],
-    ["kundli", "कुंडली"],
     ["gallery", "गॅलरी"],
     ["contact", "संपर्क"],
   ];
@@ -585,16 +534,6 @@ function Header({ activeSection, menuOpen, setMenuOpen, onShare }: {
 
 function Bold({ children }: { children: React.ReactNode }) {
   return <strong className="font-bold text-foreground">{children}</strong>;
-}
-
-function SectionIntro({ index, eyebrow, title }: { index: string; eyebrow: string; title: React.ReactNode }) {
-  return (
-    <div className="self-start md:col-span-4 md:sticky md:top-28">
-      <p className="section-kicker">{index} — {eyebrow}</p>
-      <h2 className="mt-3 font-display text-5xl leading-[1] text-primary sm:text-6xl md:leading-[0.98]">{title}</h2>
-      <div className="mt-5 h-px w-20 bg-gold/60 md:mt-7" />
-    </div>
-  );
 }
 
 function Detail({ label, value }: { label: string; value: string }) {
